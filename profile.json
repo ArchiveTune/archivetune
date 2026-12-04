@@ -1,7 +1,7 @@
 {
   "version": 1,
   "login": "ArchiveTune",
-  "seed": "#CB70EC",
+  "seed": "#4285F4",
   "seedFromAvatar": true,
   "scheme": "tonalSpot",
   "motion": true,
@@ -18,7 +18,10 @@
     "buttons",
     "support"
   ],
-  "hidden": [],
+  "hidden": [
+    "buttons",
+    "wave"
+  ],
   "hero": {
     "greeting": "Hi, I'm",
     "name": "",
