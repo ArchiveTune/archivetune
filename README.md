@@ -14,6 +14,6 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/support-dark.svg"><img src="assets/support-light.svg" width="100%" alt="Support me"></picture>
 
-<a href="https://am-abdulmueed.me/M3Readme?from=ArchiveTune"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Designed by M3Readme"></picture></a>
+<a href="https://am-abdulmueed.me/m3readme?from=ArchiveTune"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/credit-dark.svg"><img src="assets/credit-light.svg" width="auto" alt="Designed by M3Readme"></picture></a>
 
 </div>
