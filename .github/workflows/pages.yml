@@ -1,0 +1,44 @@
+name: Deploy profile website
+
+on:
+  push:
+    branches: ["main", "master"]
+  workflow_run:
+    workflows: ["M3Readme"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Prepare website
+        run: |
+          mkdir -p _site
+          cp -r assets _site/assets
+          for f in *.html CNAME sitemap.xml robots.txt; do
+            if [ -f "$f" ]; then cp "$f" _site/; fi
+          done
+          ls -la _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
